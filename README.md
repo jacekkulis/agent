@@ -8,7 +8,7 @@ An agent is what you actually talk to: a **model** that thinks, inside a **harne
 (the way Matt Pocock's [dictionary](https://www.aihero.dev/ai-coding-dictionary/agent) uses the word).
 My model is Opus, Sonnet or Fable, my harness is [Claude Code](https://code.claude.com), and this repo is the layer I add.
 
-![An Anthropic model, Claude Code and this repo form one agent; below it, an Obsidian vault and a GitHub repo hold the knowledge that stays](docs/img/how-it-works.svg)
+![An Anthropic model, Claude Code and this repo form one agent; it reaches the real world through tools, MCP and scripts, and every step is logged so you can see what it did; below it, an Obsidian vault and a GitHub repo hold the knowledge that stays](docs/img/how-it-works.svg)
 
 ## Does my computer have to be on?
 
