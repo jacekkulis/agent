@@ -9,7 +9,7 @@
 
 # --- vendor API keys and tokens ---
 sk-ant-[a-z0-9_-]{20,}
-sk-(proj-)?[a-z0-9_-]{20,}
+(?<!(?<!\\)[a-z0-9])sk-(proj-)?[a-z0-9_-]{20,}
 (sk|rk|pk)_(live|test)_[a-z0-9]{16,}
 whsec_[a-z0-9]{16,}
 gh[pousr]_[a-z0-9]{30,}

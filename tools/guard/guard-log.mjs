@@ -1,5 +1,5 @@
-// Observe log shared by the observe-mode guards (retry-loop.mjs here; the untrusted-source and
-// risky-action guards and their patterns/ files are not published, so loadRules has no caller here). Hides the rule files' format and where and how hits are recorded.
+// Observe log shared by the observe-mode guards (retry-loop.mjs here; the risky-action guard
+// and its patterns/ files are not published, so loadRules has no caller here). Hides the rule files' format and where and how hits are recorded.
 //
 // Rule files live in patterns/: one JavaScript regex per line, blank lines and # comments ignored,
 // compiled with flags "u" unless the file declares others on a `#flags=<flags>` line. A rule is

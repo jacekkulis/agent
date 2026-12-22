@@ -1,7 +1,7 @@
 # Proposal file format
 
 One file per retrospective: `~/claude-history/retro/proposals/YYYY-MM-DD.md` (a second run on the
-same day appends `-2`). `tools/history/cases.mjs` reads `until:` to start the next window, and the
+same day takes the next free `-N`, claimed with `set -C`). `tools/history/cases.mjs` reads `until:` to start the next window, and the
 session-start reminder counts the `Status:` lines - keep both exactly as shown.
 
 ~~~md

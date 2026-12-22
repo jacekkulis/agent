@@ -10,7 +10,7 @@
 //             so it blocks the turn once per session.
 //   BEHIND  - covered code has a newer commit than the doc. Advisory only.
 //
-// As a hook, it speaks only to a session that edited a file in this repo.
+// As a hook, it speaks only to a session that edited a file in this repo, and only about DIRTY.
 //
 // Fails open: any internal error exits 0 and says nothing. A docs check must
 // never be the reason a session cannot end.
@@ -202,12 +202,9 @@ function main() {
                 + 'If nothing in it is now wrong, say so in one line and finish.',
             systemMessage: `Docs check: ${dirty.length} doc(s) may be stale`,
         }))
-    } else {
-        process.stdout.write(JSON.stringify({
-            systemMessage: `Docs check (advisory):\n${report}`,
-            suppressOutput: false,
-        }))
     }
+    // BEHIND and foreign changes stay silent in the hook: they are advisory, and a grey line after
+    // every reply is noise. `--report` still lists them.
 }
 
 try { main() } catch { /* fail open */ }

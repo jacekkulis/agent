@@ -63,7 +63,8 @@ Load `writing-for-agents` first; every proposal that touches a document follows 
    or client specifics into a harness file - lessons are
    class-level, and `rules/` and skills are shared through git.
 
-7. **Write the proposal file** `~/claude-history/retro/proposals/YYYY-MM-DD.md` in the format of
+7. **Write the proposal file** `~/claude-history/retro/proposals/YYYY-MM-DD[-N].md`, the first free
+   name claimed with `set -C; : > <file>` (a failed create means another run took it: try N+1), in the format of
    [proposal-format](references/proposal-format.md), `since`/`until` copied from step 2. A proposal
    that adds or changes a skill also stages the full `SKILL.md` under
    `~/claude-history/retro/staged/<name>/` and passes

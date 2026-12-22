@@ -44,6 +44,10 @@ check('text with image', promptText(user([{ type: 'text', text: 'see' }, { type:
 // --- redact: secrets masked, key names and prose kept ---
 const patterns = loadRedactions()
 check('anthropic key', redact('key sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123', patterns), 'key [REDACTED]')
+const vendorKey = ['sk', 'proj', 'A1b2'.repeat(8)].join('-')
+check('file name with a word ending in sk kept', redact('docs/task-reports-weekly-summary-2026.md', patterns), 'docs/task-reports-weekly-summary-2026.md')
+check('vendor key after an assignment', redact(`KEY=${vendorKey}`, patterns), 'KEY=[REDACTED]')
+check('vendor key after an escaped newline', redact(`x\\n${vendorKey}`, patterns), 'x\\n[REDACTED]')
 check('connection string keeps key name', redact('AccountName=x;AccountKey=abc123==;', patterns), 'AccountName=x;AccountKey=[REDACTED];')
 check('bearer token', redact('Authorization: Bearer abcdefghijklmnop12345', patterns), 'Authorization: Bearer [REDACTED]')
 check('url credentials', redact('https://user:s3cret@host/db', patterns), 'https://user:[REDACTED]@host/db')

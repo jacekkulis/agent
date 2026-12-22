@@ -12,7 +12,7 @@ These scripts in `tools/` are written to run as hooks. They live in the harness 
 | Script | Event | What it does |
 |---|---|---|
 | `tools/history/reminder.mjs` | `SessionStart`, matcher `startup` | Brings the history log up to date and says in one line when failure cases have piled up for `/retro` or a memory dir is due for review. |
-| `tools/check-docs.mjs` | `Stop` | Checks the project's docs map (`rules/documentation.md`). Uncommitted change to covered code with the doc untouched blocks the turn once per session; a doc behind newer commits is advisory only. |
+| `tools/check-docs.mjs` | `Stop` | Checks the project's docs map (`rules/documentation.md`). Uncommitted change to covered code with the doc untouched blocks the turn once per session; a doc behind newer commits shows only in `--report`. |
 | `tools/guard/redact-output.mjs` | `PostToolUse`, matcher `Bash\|Read\|Grep` | Masks secret-like values in the tool result before the model or the transcript sees them. Never blocks. |
 | `tools/guard/prompt-secrets.mjs` | `UserPromptSubmit` | Blocks a prompt that carries a secret-like value. Start the prompt with `#nosecretcheck` for a false positive. |
 | `tools/guard/local-secrets.mjs` | `SessionStart`, matcher `startup` | Observe only: prints path and count of secret-like values in local settings and memory, never the value. |

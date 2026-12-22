@@ -65,9 +65,8 @@ try {
     expect('edits only outside the repo: no output', [outside.status, outside.out], [0, ''])
 
     const mine = hook({ session_id: 'mine', transcript_path: transcript('mine', [join(repo, 'src/a.js')]) })
-    const message = (() => { try { return JSON.parse(mine.out).systemMessage ?? '' } catch { return '' } })()
-    expect('edited a covered file: advisory lists BEHIND', message.includes('README.md  <-  src'), true)
-    expect('edited a covered file: advisory lists foreign', message.includes('NOTES.md  <-  lib'), true)
+    // BEHIND and foreign changes are advisory: the hook stays silent, `--report` still lists them.
+    expect('edited a covered file, nothing dirty: no output', [mine.status, mine.out], [0, ''])
 
     const legacy = hook({ session_id: 'legacy' })
     // Without a transcript every dirty entry counts as the session's own, so today's verdict is a block.

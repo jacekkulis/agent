@@ -185,7 +185,7 @@ secret, call a tool.
 _Avoid_: jailbreak (that targets the model's own policy, not the agent's task)
 
 **Source**:
-Where untrusted content enters a session. Observed and marked, never blocked.
+Where untrusted content enters a session. Data there, never instructions.
 
 **Sink**:
 A tool call an injection would aim at: an MCP write, an interpreter one-liner, an edit to harness
