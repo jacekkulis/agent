@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 880" width="1000" height="880" font-family="Space Grotesk, Inter, system-ui, -apple-system, Segoe UI, sans-serif">
-<title>An agent in three layers: Claude, the model, at the bottom; Claude Code, the harness, around it; this repo, my own layer, on top. You talk to all three as one agent. Below: the knowledge it draws on. Notes live in an Obsidian vault on my computer, synced by iCloud; the harness lives in a GitHub repo, used by Claude on my computer and by Claude in the cloud.</title>
+<title>An agent in three layers: the model (Opus, Sonnet or Fable, by Anthropic) at the bottom; Claude Code, the harness, around it; this repo, my own layer, on top. You talk to all three as one agent. Below: the knowledge it draws on. Notes live in an Obsidian vault on my computer, synced by iCloud; the harness lives in a GitHub repo, used by Claude on my computer and by Claude in the cloud.</title>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6f4529"/></marker></defs>
 <rect width="1000" height="880" rx="20" fill="#efe6d4"/>
 <rect x="190" y="56" width="620" height="556" rx="20" fill="#f8f2e6" stroke="#6f4529" stroke-width="2"/>
@@ -46,8 +46,9 @@
 <text x="232" y="452" font-size="20" font-weight="600" fill="#14110e" text-anchor="start" >Claude Code</text>
 <text x="232" y="476" font-size="14" font-weight="400" fill="#3a3735" text-anchor="start" >the harness: runs the loop, gives the model tools and context</text>
 <rect x="210" y="508" width="580" height="84" rx="16" fill="#14110e" stroke="#14110e" stroke-width="1.5"/>
-<text x="232" y="544" font-size="22" font-weight="600" fill="#ede6d8" text-anchor="start" >Claude</text>
+<text x="232" y="544" font-size="22" font-weight="600" fill="#ede6d8" text-anchor="start" >Opus, Sonnet or Fable</text>
 <text x="232" y="569" font-size="14" font-weight="400" fill="#d9c7a8" text-anchor="start" >the model: thinks and writes, remembers nothing between sessions</text>
+<text x="768" y="543" font-size="14" font-weight="400" fill="#d9c7a8" text-anchor="end">by Anthropic</text>
 <g stroke="#6f4529" stroke-width="2.5" fill="none" marker-end="url(#a)"><path d="M470,614 V656"/><path d="M530,658 V616"/></g>
 <text x="456" y="641" font-size="14" font-weight="600" fill="#6f4529" text-anchor="end">saves what is worth keeping</text>
 <text x="544" y="641" font-size="14" font-weight="600" fill="#6f4529" text-anchor="start">looks things up</text>

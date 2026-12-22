@@ -6,10 +6,10 @@
 
 An agent is what you actually talk to: a **model** that thinks, inside a **harness** that gives it tools and context.
 I use the word the way Matt Pocock's [dictionary of AI coding](https://www.aihero.dev/ai-coding-dictionary/agent) does.
-Here the model is Claude, the harness is [Claude Code](https://code.claude.com), and this repo is the layer I add:
+Here the model is one of the Anthropic models (Opus, Sonnet, Fable), the harness is [Claude Code](https://code.claude.com), and this repo is the layer I add:
 rules, skills, guards, and a loop that turns repeated mistakes into proposed changes. New guards watch before they block.
 
-![Claude, Claude Code and this repo form one agent; below it, an Obsidian vault and a GitHub repo hold the knowledge that stays](docs/img/how-it-works.svg)
+![An Anthropic model, Claude Code and this repo form one agent; below it, an Obsidian vault and a GitHub repo hold the knowledge that stays](docs/img/how-it-works.svg)
 
 **Contents:** [In plain words](#in-plain-words) · [Where the knowledge lives](#where-the-knowledge-lives) · [Under the hood](#under-the-hood) · [FAQ](#faq) · [Organization vs nature](#organization-vs-nature)
 
