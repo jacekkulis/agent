@@ -29,4 +29,4 @@ In the history log under `~/claude-history`, outside git. It is never a harness 
 
 ## Where it fits
 
-A reach-for-it-anytime capture step that feeds [retro](../retro/README.md), which does the analysis and holds the decision. [chief-of-staff](../chief-of-staff/README.md) sends harness improvements here too. To pick a skill for the moment, see [the skill map](../README.md).
+A reach-for-it-anytime capture step that feeds [retro](../retro/README.md), which does the analysis and holds the decision. To pick a skill for the moment, see [the skill map](../README.md).

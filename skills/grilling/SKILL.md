@@ -6,7 +6,7 @@ description: Interrogate the user relentlessly about a plan, decision, or design
 # Grilling
 
 The executable form of `CLAUDE.md §1` — assumptions surfaced before a plan exists, not after a rewrite.
-This skill is the discipline, run on request only (5 uses in 224 sessions, 2026-11-30); `/grill-with-docs` adds persisting the domain model.
+This skill is the discipline, run on request only (5 uses in 224 sessions, 2026-11-30); `domain-modeling` adds persisting the domain model.
 
 Interview the user until you reach a shared understanding. Model the work as a **design tree**: every
 decision branches into the decisions that hang off it.
@@ -62,7 +62,7 @@ The **decisions** are the user's. Put each one to them and wait.
 
 Use the project's `GLOSSARY.md` vocabulary in every question, and challenge any term that conflicts
 with it. When the session is *changing* the domain model rather than just consuming it, run
-`/domain-modeling` alongside this skill — that is what `/grill-with-docs` does.
+`/domain-modeling` alongside this skill.
 
 ---
 Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), `84fdeff`; selective backport from `4ae2317`.

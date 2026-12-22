@@ -1,6 +1,6 @@
 ---
 name: verification-strategies
-description: Verification strategies beyond the default TDD loop - framework/runtime retarget (frozen outcome manifest, zero diff), differential and golden-master tests, isolated probes for contested tool behaviour (including Claude Code's own hooks and permission rules), probing the real dependency, and offloading large read-only jobs to the Claude API. Use when upgrading/retargeting, comparing against another implementation, disputing how a tool behaves, before building a Claude Code hook or permission rule, or before any large read-only job (a big review, an analysis over many files).
+description: Verification strategies beyond the default TDD loop - framework/runtime retarget (frozen outcome manifest, zero diff), differential and golden-master tests, isolated probes for contested tool behaviour (including Claude Code's own hooks and permission rules), probing the real dependency or standing in for a missing one, trials of third-party software, screenshot limits, and offloading large read-only jobs to the Claude API. Use when upgrading/retargeting, comparing against another implementation, disputing how a tool behaves, before building a Claude Code hook or permission rule, when a key or account the user must supply is missing, when trying someone else's software, before a batch of screenshots, or before any large read-only job (a big review, an analysis over many files).
 ---
 
 # Verification strategies
@@ -96,6 +96,26 @@ test answers it again after every change.
 What it buys is the class of fact a double cannot hold: a double asserts your assumption about the
 dependency's API back at you, so a wrong assumption leaves every test green while production
 miscounts, mis-stores, or refuses to start at all.
+
+## A blocked dependency gets a local stand-in
+
+When an external dependency the user must supply (API key, account, partner data) blocks a
+walkthrough, build a local stand-in behind an explicit switch (an env var, never "missing key =
+stand-in"), returning the real dependency's shape, so the whole flow can be walked now. Report
+what the stand-in cannot prove (model quality, cost) as unverified.
+
+## Trying third-party software
+
+A trial of someone else's software (clone, install, database, dev server) runs in a throwaway
+container one command removes, never in the host's global state. Before reporting, stop what you
+started and list what remains.
+
+## Screenshots in a walkthrough
+
+Screenshots run out: after about a dozen in one conversation the API started rejecting images
+(observed 2026-12-11/12, cause not documented). Check layout and state by script (`eval`) first,
+and send screenshots to a fresh subagent, which has its own budget. Animation and timing seen in the background go out as unverified. Before
+building on reference pages the user sent, say which ones were actually seen.
 
 ## Offloading to the Claude API
 

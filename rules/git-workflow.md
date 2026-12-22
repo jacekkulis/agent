@@ -13,13 +13,7 @@ Several people commit to the same branches, so divergence is caught at
 
 ## Commit Message Format
 
-```
-<type>: <description>
-
-<optional body>
-```
-
-Types: feat, fix, refactor, docs, test, chore, perf, ci
+Conventional commits: `<type>: <description>`, then an optional body.
 
 No attribution in commits or PRs: no Co-Authored-By trailer, no "Generated with" line, no mention of
 Claude Code or any model. `~/.claude/settings.json` sets `attribution` to empty strings so the harness
@@ -37,31 +31,12 @@ done there. The user looks in the primary checkout by default.
 
 ## Feature Implementation Workflow
 
-1. **Plan First**
-   - Use plan mode or the **Plan** agent to create the implementation plan
-   - Identify dependencies and risks
-   - Break down into phases
+Goal: a change I can review and commit without redoing any of it. Done when:
 
-2. **TDD Approach**
-   - Use the **tdd** skill
-   - Write tests first (RED)
-   - Implement to pass tests (GREEN)
-   - Refactor (IMPROVE)
-   - Verify 80%+ coverage
-
-3. **Code Review**
-   - Run `/code-review` on the working diff immediately after writing code
-   - Address CRITICAL and HIGH issues
-   - Fix MEDIUM issues when possible
-
-4. **Docs**
-   - Run the staleness check over the project's docs map (`rules/documentation.md`)
-   - Fix the claims this change falsified — nothing more
-   - `docs:` commit type, or fold into the feature commit when the doc change is part of it
-
-5. **Persist what worked**
-   - If this session produced a workflow or correction worth keeping, offer to make it permanent (`CLAUDE.md §6`)
-
-6. **Hand over for commit**
-   - I review and commit myself - run commit only when I explicitly ask for it, never push
-   - Propose a detailed conventional-commit message for me to use (or to commit with, when I ask)
+- the plan was agreed before code (`CLAUDE.md` §1) and tests follow `rules/testing.md`;
+- `/code-review` ran on the working diff after the last edit, CRITICAL and HIGH findings are fixed,
+  MEDIUM ones where possible - review comes last because any later edit voids it;
+- the docs staleness check ran and the claims this change falsified are fixed, nothing more
+  (`rules/documentation.md`; `docs:` commit type, or folded into the feature commit);
+- a detailed conventional-commit message is proposed. I review and commit myself - run commit only
+  when I explicitly ask for it, never push.

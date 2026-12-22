@@ -1,109 +1,51 @@
 # Testing Requirements
 
-## Minimum Test Coverage: 80%
+A change in behaviour ships with a test that failed before it and passes after, both seen in a real
+run. Before writing tests, load the `tdd` skill: seams, the loop, coverage.
 
-Language-agnostic. Test framework, runner and coverage tooling are per-project - the project's
-CLAUDE.md must name the exact commands (see `CLAUDE.md §4`).
+## Check once, where it counts
 
-Test Types (ALL required):
-1. **Unit Tests** - Individual functions, utilities, components
-2. **Integration Tests** - API endpoints, database operations
-3. **E2E Tests** - Critical user flows, via whatever runner the project already uses
-
-## Test-Driven Development
-
-MANDATORY workflow:
-1. Write test first (RED)
-2. Run test - it should FAIL
-3. Write minimal implementation (GREEN)
-4. Run test - it should PASS
-5. Refactor (IMPROVE)
-6. Verify coverage (80%+)
-
-Steps 2 and 4 mean *executing* the suite. Reasoning about whether a test would fail is not a RED
-step - without a real run there is no loop.
-
-Tests are written at **pre-agreed seams** - the public boundary where behaviour is observable without
-reaching inside. Agree them before writing the first test; no test at an unconfirmed seam. You cannot
-test everything, and agreeing the seams up front is what puts the effort on critical paths instead of
-spreading it evenly over every edge case. Vocabulary for seams and interfaces: the `codebase-design`
-skill.
+Run the tests for what changed once per change (red and green are two different checks) and the full
+suite once at the end; an edit after a run makes its result stale. Benchmarks, old-versus-new
+comparisons and re-runs of passing tests wait for my word. A bug that is hard to reproduce, a risky
+change (a migration, a live system) or a loaded skill that asks for more gets as much checking as it
+needs. This limits test runs, not `/code-review`.
 
 ## Never buy green
 
-The suite is only an oracle while it can disagree with the code. Two ways that is lost:
-
-- **Weakening the test to reach the goal.** Do not delete, skip, disable, weaken, or narrow a test to
-  make a task pass. A failing test is the loop working. If a test is genuinely wrong, say so and fix
-  it as its own change with the reason stated - never silently as part of making something green.
-  The same holds for every other gate a change is judged by (CI step, lint rule, hook, guard
-  pattern, threshold): editing one goes in its own change, never in the change it judges. A flaky
-  test is diagnosed to its root cause; a sleep, a retry or a skip is the same weakening. Root cause
-  not found → report it and leave the call (quarantine or delete) to me.
-- **The tautological test.** The assertion recomputes the expected value the same way the code does -
-  `Assert.Equal(a + b, Add(a, b))`, a snapshot derived by hand through the same logic, a constant
-  asserted against itself. It passes by construction and can never catch a bug. Expected values come
-  from an independent source: a known-good literal, a worked example, the spec.
+- Do not delete, skip, disable, weaken or narrow a test to make a task pass. A test that is genuinely
+  wrong is fixed as its own change, with the reason stated. The same holds for every other gate (CI
+  step, lint rule, hook, guard pattern, threshold): never edited in the change it judges.
+- A flaky test is diagnosed to its root cause; a sleep, a retry or a skip is the same weakening. Root
+  cause not found → report it and leave the call to me.
+- Expected values come from an independent source (a known literal, a worked example, the spec),
+  never recomputed the way the code does it.
 
 ## A green check must run what production runs
 
-A check that reproduces your *intent* rather than the real invocation fails in the same direction as
-the mistake, so it confirms instead of catching. Before trusting a pass, name the difference between
-where it ran and where the code will run:
+Before trusting a pass, name the difference between where it ran and where the code will run:
 
-- **Environment**: timezone, locale, filesystem case sensitivity, OS. A setting your machine shares
-  with nothing else in the pipeline hides every bug that setting masks.
-- **Invocation**: run the exact command the CI job builds, including arguments a task or wrapper
-  injects on your behalf — not the command you meant to write.
-- **Ambient state**: caches, globally installed packages, credentials in a user profile, sources
-  configured outside the repo. Clean-room it, or the check proves only that your machine already
-  had the answer.
-- **Data source**: a mirror or proxy may not serve the metadata a check depends on, and answers
-  "nothing found" where it should answer "cannot tell".
+- **Environment**: timezone, locale, filesystem case sensitivity, OS.
+- **Invocation**: the exact command the CI job builds, including arguments a wrapper injects.
+- **Ambient state**: caches, global packages, credentials in a user profile.
+- **Data source**: a mirror or proxy may answer "nothing found" where it should answer "cannot tell".
 
-When a check cannot run where it matters, say what remains unverified rather than reporting the
-weaker check as if it were the stronger one.
+When a check cannot run where it matters, say what remains unverified.
 
-## A blocked dependency gets a local stand-in
+## Walkthroughs are the agent's, not the user's
 
-When an external dependency the user must supply (API key, account, partner data) blocks a
-walkthrough, build a local stand-in behind an explicit switch (an env var, never "missing key =
-stand-in"), returning the real dependency's shape, so the whole flow can be walked now. Report
-what the stand-in cannot prove (model quality, cost) as unverified.
+The agent clicks through a finished app itself, on a test account, with screenshots and a pass/fail
+per step; a fresh subagent in the end user's role judges the screenshots. The user gets one page: 5-8
+key screenshots with a sentence each, plus the items only they decide. Never a list of scenarios to
+click through.
 
 ## A new gate starts in observe mode
 
-A gate that blocks (hook, guard pattern, CI check, commit rule) first logs what it would have
-blocked. Review that log for false positives, then switch to enforce with the false-alarm count
-known. An enforcing gate keeps an exit: a blocked step proceeds with a stated reason, so a wrong
-gate stalls nobody.
+A gate that blocks (hook, guard pattern, CI check) first logs what it would have blocked. It enforces
+once the false-alarm count is known, and it keeps an exit: a blocked step proceeds with a stated reason.
 
-## Upgrades, differential tests, probes, API offload
+## When it fails
 
-Load the `verification-strategies` skill when retargeting a framework/runtime, comparing against another
-implementation, settling a contested claim about tool behaviour, probing a real dependency, or before any
-large read-only job, which goes to the Claude API by default.
-
-## A fix that works is not a diagnosis
-
-When a change makes a failure go away, you have evidence that the change is *sufficient* - not that
-you know why. Those are different claims, and only the second one is safe to write into a comment,
-a commit message, or a report.
-
-Before stating a cause, reproduce it in isolation: strip the fix down to the single smallest element
-that still triggers the failure. If you cannot make it fail on demand, you have a workaround, and it
-goes on the record as one.
-
-This matters most where the two look identical from the outside - reordering registrations, adding a
-flag, moving a call. A workaround written up as a root cause survives review, then breaks silently
-later and points the next person at the wrong suspect.
-
-## Troubleshooting Test Failures
-
-1. Use the **tdd** skill
-2. Check test isolation
-3. Verify mocks are correct
-4. Fix implementation, not tests (unless tests are wrong)
-5. Still red after three fix rounds: stop and report what was tried and the current failure; a
-   fourth round is mine to call
-
+- A fix that works is not a diagnosis. Before stating a cause, reproduce it in isolation; if it does
+  not fail on demand, it goes on the record as a workaround.
+- Still red after three fix rounds: stop and report what was tried and the current failure.

@@ -11,7 +11,7 @@ The skill is a few lines long on purpose. It names your state as the listener, n
 You invoke this by typing `/wait-what`, and the agent won't reach for it on its own. Only you know when you stopped following.
 
 - Reach for it when you start skimming: invented jargon, a pile of acronyms, a decision whose premise you never saw.
-- It repairs the conversation you are already in. To agree the language before the jargon appears, use [grill-with-docs](../grill-with-docs/README.md).
+- It repairs the conversation you are already in. To agree the language before the jargon appears, use [domain-modeling](../domain-modeling/SKILL.md).
 
 ## Common questions
 
@@ -26,4 +26,4 @@ It still works. You lose only the project vocabulary, and the agent uses plain w
 
 ## Where it fits
 
-A reach-for-it-anytime standalone, usable inside any other skill. The lasting fix is a shared language agreed upfront with [grill-with-docs](../grill-with-docs/README.md). To pick a skill for the moment, see [the skill map](../README.md).
+A reach-for-it-anytime standalone, usable inside any other skill. The lasting fix is a shared language agreed upfront with [domain-modeling](../domain-modeling/SKILL.md). To pick a skill for the moment, see [the skill map](../README.md).

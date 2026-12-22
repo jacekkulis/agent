@@ -9,7 +9,7 @@ description: "Frustration reflex for agent sessions: detect fruitless retry loop
 2026-12-01: chosen by the user as the first experiment from an article on "biological" agent
 harnesses (reflexes and signals instead of more rules). Observer built, tested and registered in observe
 mode as `PostToolUse` and `PostToolUseFailure` hooks, matcher `*`. End to end on Claude Code 2.1.333: a headless session with three
-identical failing `ls` calls logged `rung: 1, count: 3`. Observe-log review: **2026-12-15**, with the user, before
+identical failing `ls` calls logged `rung: 1, count: 3`. Next observe-log review: **2027-01-22**, with the user, before
 any enforce. The decaying per-file failure map ("pheromones") is the possible next step,
 after this one has data.
 
@@ -60,5 +60,6 @@ A hook turns it into a measured mechanism.
 
 ## Open items
 
-- Observe-mode log: how often it would have fired, and how many of those were real loops -
-  owner: user with an agent session, 2026-12-15, before enforce.
+- Observe-mode log, second review: 2027-01-22, with the user. First review 2026-12-22 (log since
+  2026-12-01): 20 entries - 7 a rehearsal, 11 pages that did not respond, 2 a message waiting for a busy
+  terminal; 0 loops while fixing code. It keeps observing.

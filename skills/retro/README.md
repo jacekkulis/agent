@@ -53,4 +53,4 @@ Yes, in `~/claude-history`: prompts and answers are kept, only secrets are maske
 
 ## Where it fits
 
-Periodic maintenance of the harness, run after a batch of failures rather than on a calendar. [learn](../learn/README.md) feeds it mid-session, and [chief-of-staff](../chief-of-staff/README.md) routes harness improvements through it. Every proposal that touches a document follows [writing-for-agents](../writing-for-agents/SKILL.md). To pick a skill for the moment, see [the skill map](../README.md).
+Periodic maintenance of the harness, run after a batch of failures rather than on a calendar. [learn](../learn/README.md) feeds it mid-session. Every proposal that touches a document follows [writing-for-agents](../writing-for-agents/SKILL.md). To pick a skill for the moment, see [the skill map](../README.md).

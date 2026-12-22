@@ -12,9 +12,9 @@
 // Types from prompts: correction (corrections.txt, only after an answer in the same session),
 // repeat (a prompt close to an earlier one in the same session) and amend (see isAmend).
 // A denied AskUserQuestion is typed dismissed: closing the dialog to answer in text is the
-// documented way to reply (CLAUDE.md, Conversation context), not a refused call.
+// documented way to reply (CLAUDE.md, Decisions and the go), not a refused call.
 // Type from the inbox: noted (lessons captured mid-session by /learn via note.mjs).
-// The window starts at the `until` of the newest proposal file in <history dir>/retro/proposals,
+// The window starts at the latest `until` among the proposal files in <history dir>/retro/proposals,
 // so a retrospective sees only what happened after the previous one.
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
@@ -61,18 +61,23 @@ const matches = (patterns, text) => patterns.some((re) => {
     return re.test(text)
 })
 
-// The newest retrospective: its window end and how its proposals were decided.
+// The retrospective with the latest window: its end and how its proposals were decided.
 export function lastRetro(outDir) {
     const dir = join(outDir, 'retro', 'proposals')
     if (!existsSync(dir)) return null
     // Only proposal files by name: index/build.mjs writes INDEX.md into the same folder.
-    const newest = readdirSync(dir).filter((f) => PROPOSAL_FILE.test(f)).sort().at(-1)
-    if (!newest) return null
-    const text = readFileSync(join(dir, newest), 'utf8')
+    // A session-scoped retro copies an older window, so the latest window end decides, not the name.
+    const retros = readdirSync(dir).filter((f) => PROPOSAL_FILE.test(f)).sort().map((file) => {
+        const text = readFileSync(join(dir, file), 'utf8')
+        const until = text.match(/^until:\s*(\S+)/m)?.[1] ?? null
+        return { file, text, until: Number.isNaN(Date.parse(until)) ? null : until }
+    })
+    if (!retros.length) return null
+    const { file, text, until } = retros.reduce((best, r) => (Date.parse(r.until ?? 0) >= Date.parse(best.until ?? 0) ? r : best))
     const statuses = [...text.matchAll(/^Status:\s*(open|landed|rejected)\b/gim)].map((m) => m[1].toLowerCase())
     return {
-        file: newest,
-        until: text.match(/^until:\s*(\S+)/m)?.[1] ?? null,
+        file,
+        until,
         landed: statuses.filter((s) => s === 'landed').length,
         rejected: statuses.filter((s) => s === 'rejected').length,
         open: statuses.filter((s) => s === 'open').length,

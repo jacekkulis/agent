@@ -3,9 +3,9 @@ name: tdd
 description: Test-driven development reference - what a good test is, seams, anti-patterns, mocking. Use when writing tests first for a feature or a bug fix, choosing where tests go, or when a test smells coupled or tautological.
 ---
 
-The workflow itself - red, green, refactor, coverage, never buying green - is `rules/testing.md` and
-is always loaded. This skill is the reference that makes each cycle produce tests worth keeping;
-consult it before and during the loop, not after.
+Never buying green and running what production runs are in `rules/testing.md`, always loaded. This
+skill holds the loop and what makes each cycle produce tests worth keeping; consult it before and
+during the loop, not after.
 
 Read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain
 language, and respect the ADRs in the area you are touching.
@@ -45,7 +45,11 @@ the vocabulary.
 - **Red before green.** The failing test first, run and seen failing; then only enough code to pass.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactor on green only**, with the suite as the oracle - behaviour-preserving, never mixed into a
-  red or green step. Larger structural change waits for review (`/code-review`, `/spec-review`).
+  red or green step. Larger structural change waits for review (`/code-review`).
+- **Both runs are real.** Reasoning about whether a test would fail is not a red step.
+- **Coverage** is at least 80%, checked at the end of the loop. The kinds of test follow the change: unit for
+  logic, integration for endpoints and database operations, E2E for critical user flows, with the
+  runner the project already uses.
 
 ---
 Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), `4ae2317`; examples

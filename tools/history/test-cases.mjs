@@ -122,6 +122,14 @@ check('lastRetro reads the newest proposal file', lastRetro(root), { file: '2026
 // A memory review file has no window; it must never become the newest retro.
 writeFileSync(join(root, 'retro', 'proposals', 'memory-2026-10-21.md'), '---\ndescription: Memory review\n---\n## P1 - fix note\nStatus: open\n')
 check('memory review file is not a retro', lastRetro(root).file, '2026-10-20.md')
+// A session-scoped retro copies an older window: its later name must not move the window back.
+writeFileSync(join(root, 'retro', 'proposals', '2026-10-21.md'), '---\nsince: 2026-09-01T00:00:00Z\nuntil: 2026-10-01T00:00:00Z\n---\n')
+check('lastRetro takes the latest until, not the latest name', [lastRetro(root).file, lastRetro(root).until], ['2026-10-20.md', at(15)])
+rmSync(join(root, 'retro', 'proposals', '2026-10-21.md'))
+// An `until` that is not a date must not win: compared as text, "n/a" would sort after every date.
+writeFileSync(join(root, 'retro', 'proposals', '2026-10-05.md'), '---\nuntil: n/a\n---\n')
+check('lastRetro ignores an until that is not a date', [lastRetro(root).file, lastRetro(root).until], ['2026-10-20.md', at(15)])
+rmSync(join(root, 'retro', 'proposals', '2026-10-05.md'))
 const windowed = buildCases({ outDir: root, until: '2026-10-21T00:00:00Z', corrections })
 check('window after the last retro', [windowed.since, windowed.total, windowed.groups.denied.count], [at(15), 2, 1])
 check('explicit since wins', buildCases({ outDir: root, since: at(0), until: '2026-10-21T00:00:00Z', corrections }).total, 10)

@@ -78,4 +78,4 @@ Load `writing-for-agents` first; every proposal that touches a document follows 
 
 An archive candidate from `lifecycle.mjs` is a question for the user, never a verdict: the log
 counts only the uses `extract.mjs` recorded. Archiving is `git mv skills/<name>
-skills/.archive/<name>` plus removing it from `route-work` and `skills/README.md` - never a delete.
+skills/.archive/<name>` plus removing it from `skills/README.md` and `README.md` - never a delete.

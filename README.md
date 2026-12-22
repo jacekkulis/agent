@@ -1,13 +1,17 @@
-# sorcerers-stone 🧙
+# agent
 
-**Turns an eager apprentice's work into something you can check.**
+**My own layer on top of Claude: it makes the work of an AI agent something you can check.**
 
 > *Slow is smooth, smooth is fast.*
 
-**Abstract.** A Node.js reliability layer for [Claude Code](https://code.claude.com). Claude Code runs the agent loop;
-this repo adds tool hooks, regression evals for rules and skills, and a workflow that turns recurring failures into
-proposed changes. New guards watch before they block. A closing section asks whether agents should be steered less like
-an organization and more like a living system: [Organization vs nature](#organization-vs-nature).
+An agent is what you actually talk to: a **model** that thinks, inside a **harness** that gives it tools and context.
+I use the word the way Matt Pocock's [dictionary of AI coding](https://www.aihero.dev/ai-coding-dictionary/agent) does.
+Here the model is Claude, the harness is [Claude Code](https://code.claude.com), and this repo is the layer I add:
+rules, skills, guards, and a loop that turns repeated mistakes into proposed changes. New guards watch before they block.
+
+![Claude, Claude Code and this repo form one agent; below it, an Obsidian vault and a GitHub repo hold the knowledge that stays](docs/img/how-it-works.svg)
+
+**Contents:** [In plain words](#in-plain-words) · [Where the knowledge lives](#where-the-knowledge-lives) · [Under the hood](#under-the-hood) · [Organization vs nature](#organization-vs-nature)
 
 **Verify it yourself** (plain Node, no dependencies):
 
@@ -16,34 +20,44 @@ node tools/guard/test-retry-loop.mjs   # the retry-loop observer, 8 cases
 node tools/evals/test-checks.mjs       # every eval check can both pass and fail
 ```
 
-Full eval runs call the model and need a private config directory; see [Config evals](#for-wizards).
+Full eval runs call the model and need a private config directory; see [Config evals](#under-the-hood).
 
-**Contents:** [The harness, for Muggles](#the-harness-for-muggles) · [For wizards](#for-wizards) · [Organization vs nature](#organization-vs-nature)
+## In plain words
 
-## The harness, for Muggles
+The model is capable and eager, and it remembers nothing between sessions. This layer is what I give it so that it
+works my way every time and I can see when it does not.
 
-Programmers who work with AI are a bit like wizards now: they say what they want, and an AI apprentice does it.
-The apprentice is brilliant and eager - and forgets everything overnight.
-This repo is everything I gave my apprentice so that its work stays checkable.
+| | |
+|---|---|
+| **Rules** | How we work. Read at the start of every session, so they are kept short. |
+| **Skills** | How to do one kind of task. Read only when the task comes up. |
+| **Guards** | Cover secrets before the model sees them. A new guard blocks nobody at first: it writes down whom it *would* have stopped, so I can check how often it is wrong. |
+| **Retro** | Goes through what went wrong in past sessions and proposes changes. A rule changes only with my OK. |
+| **Evals** | Some old mistakes became tests (5 so far). They run against a changed set of rules: 3 tries each, one miss fails. |
 
-![How it works: a wizard, an eager AI apprentice, and what keeps the apprentice safe](docs/img/how-it-works.svg)
+The rules and skills are plain text, so they are not tied to one vendor. The guards and evals speak Claude Code's
+dialect and would need an adapter. In my private setup a second vendor and a local model already work next to Claude.
 
-| | | |
-|:-:|---|---|
-| 👀 | **New guards watch first** | A new guard stops nobody at first. It writes down whom it *would* have stopped, so I can check how often it is wrong. |
-| 🌀 | **Going-in-circles alarm** | Pulling the same stuck door ten times won't open it. Three identical failures in a row, and the alarm notes it. |
-| 📝 | **Exam before new rules** | Some old mistakes became exam questions (5 so far). Before changing a rule I run the exam: 3 tries each, one miss fails. |
+## Where the knowledge lives
 
-The gate guard's list of dangerous moves is not published; the secret-covering part is.
+Two places, both plain text files, split by the question they answer:
 
-### 🎩 No Sorting Hat
+| | Obsidian vault | GitHub repo |
+|---|---|---|
+| Answers | What do I know? | How do we work? |
+| Holds | Notes, research, tasks | Rules, skills, decisions with their reasons |
+| Synced by | iCloud | git |
+| Reached by | Claude on my computer | Claude on my computer and in the cloud |
 
-No hat decides which AI house you belong to. The house rules and spellbooks are plain text that any apprentice can read -
-Claude, Codex, or a model running on your own laptop - and you can keep several at once.
-Moving from Gryffindor to Slytherin means refitting a few doors (the guards and the exam speak Claude Code's dialect today),
-not rebuilding the castle. In my private setup a second vendor and a local model already work next to Claude.
+The repo is what lets an agent work while my computer is off: a cloud session starts from a clone of a repo and sees
+nothing that exists only on my disk. Personal notes belong in the vault, not in the repo.
 
-## For wizards
+One detail if you copy this: a cloud session loads by itself only `CLAUDE.md` and what sits under `.claude/`
+([docs](https://code.claude.com/docs/en/cloud-environments)). This repo is laid out to *be* `~/.claude`, so in the cloud
+its `rules/` and `skills/` are files the agent can open, not ones it loads at the start. For cloud-first use, put them
+under `.claude/`.
+
+## Under the hood
 
 > **Before you use any of it:** the scripts in `tools/` run on your machine with your permissions, whether you run them by hand or wire them as hooks. Read each one first. Provided as is, without warranty — MIT, see [`LICENSE`](LICENSE).
 
@@ -53,55 +67,49 @@ what the agent knows, what it may do, and how I find out that it behaves.
 **Portability:** `CLAUDE.md`, `rules/` and `skills/` are plain Markdown any agent can load. The hooks read Claude Code's hook payloads and the eval runner calls `claude -p`; another vendor needs an adapter for those two, not a rewrite.
 
 <details>
-<summary><b>📁 What is where</b></summary>
+<summary><b>What is where</b></summary>
 
-| Path | Muggle name | What it is |
-|---|---|---|
-| `CLAUDE.md`, `rules/` | 📜 House rules | Always-loaded instructions, kept small; [`rules/`](rules) has 8 language-agnostic files |
-| `skills/` | 📚 Spellbooks | On-demand skills, loaded by description; map in [`skills/README.md`](skills/README.md); the ones I wrote or rewrote are listed under [Skills I wrote or rewrote](#for-wizards) |
-| `agents/` | | 3 subagents: `architect`, `csharp-expert`, `critical-thinking` |
-| `tools/guard/`, `tools/check-docs.mjs` | 💂 Gate guard, 🌀 alarm | Hook scripts; the alarm is `retry-loop.mjs`, the retry-loop observer |
-| `evals/`, `tools/evals/` | 📝 Exam | Config evals |
-| `tools/history/`, `skills/retro/` | 📔 Diary, looking back | History log and `/retro` |
-| `GLOSSARY.md` | | Terms of the harness itself |
-| `docs/` | | Notes for experiments still running |
+| Path | What it is |
+|---|---|
+| `CLAUDE.md`, `rules/` | Always-loaded instructions, kept small; [`rules/`](rules) has 8 language-agnostic files |
+| `skills/` | On-demand skills, loaded by description; map in [`skills/README.md`](skills/README.md); the ones I wrote or rewrote are listed under [Skills I wrote or rewrote](#under-the-hood) |
+| `agents/` | 3 subagents: `architect`, `csharp-expert`, `critical-thinking` |
+| `tools/guard/`, `tools/check-docs.mjs` | Hook scripts; `retry-loop.mjs` is the retry-loop observer |
+| `evals/`, `tools/evals/` | Config evals |
+| `tools/history/`, `skills/retro/` | History log and `/retro` |
+| `GLOSSARY.md` | Terms of the harness itself |
+| `docs/` | Notes for experiments still running |
 
 </details>
 
 <details>
-<summary><b>✍️ Skills I wrote or rewrote</b></summary>
+<summary><b>Skills I wrote or rewrote</b></summary>
 
-Most skills here started from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT) and keep their attribution line at the bottom of `SKILL.md`. These are the ones I wrote, or rewrote so far that little of the original is left.
+Many skills here started from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT) and keep their attribution line at the bottom of `SKILL.md`. These are the ones I wrote, or rewrote so far that little of the original is left.
 
 **Written here**
 
 | Skill | What it does |
 |---|---|
 | [`retro`](skills/retro) | Turns failures mined from the session history (interrupts, denied calls, corrections, repeated prompts) into proposed changes to rules, skills and hooks. Each proposal carries a command that proves the lesson holds; nothing lands without approval. |
+| [`coordination`](skills/coordination) | Running several sessions at once: who reports to whom, how a decision is relayed, one live list of what waits on the user, loops that run overnight. |
 | [`learn`](skills/learn) | Notes one lesson mid-session for the next `/retro`, without touching the harness now. |
 | [`verification-strategies`](skills/verification-strategies) | Checks beyond the default test loop: a frozen outcome manifest for framework retargets, differential and golden-master tests, isolated probes for disputed tool behaviour, probes against the real dependency, large read-only jobs offloaded to the Claude API. |
-| [`route-work`](skills/route-work) | A decision table that names the skill fitting the work just described, so user-invoked flow skills are not missed. |
 | [`worktrees`](skills/worktrees) | Bootstraps a git worktree for one task: the gitignored config and secrets a fresh worktree lacks, dependencies, local services, ports. |
 | [`ollama`](skills/ollama) | Sends a task to a local model when the data must not leave the machine, with the checks that keep it local and the measured limits of where it is worth using. |
-| [`analyze`](skills/analyze) | Onboards an unfamiliar codebase in two phases (analysis, then generated `CLAUDE.md`, README and changelog), with a state file so a long run can resume. |
 
 **Adapted, heavily modified** (similarity to the closest upstream version)
 
 | Skill | Similarity | What changed |
 |---|---:|---|
-| [`implement`](skills/implement) | 15% | A short prompt became a per-ticket loop: tests first at agreed seams, verified with the project's real commands, a docs staleness check, stops before committing. |
-| [`handoff`](skills/handoff) | 16% | A fixed handover structure (state, decisions with reasons, traps and dead ends, open work, pointers) and, on request, a background session launched with the document as its prompt. |
-| [`teach`](skills/teach) | 16% | Rewritten at half the length around a mission, trusted sources before the model's own knowledge, and short interactive lessons. |
 | [`pr`](skills/pr) | 19% | Adds a test plan and a rule to pick the smallest visual of the change; trimmed to what a reviewer reads. |
-| [`improve-codebase-architecture`](skills/improve-codebase-architecture) | 24% | After picking a candidate: frame the problem, design the interface several ways in parallel, write an RFC. Text instead of an HTML report. |
-| [`spec-review`](skills/spec-review) | 24% | Renamed to sit beside the built-in `/code-review`; issue tracker removed; standards are the repo's rules plus a code-smell baseline. |
 
-Similarity is word-level (Python `difflib.SequenceMatcher` ratio) between each `SKILL.md` and every version of the same-named skill in the upstream history (`code-review` for `spec-review`; `improve-codebase-architecture` started from Matt Pocock's AI-engineer workshop project). A skill is listed here at 25% or below; `references/` files are not counted.
+Similarity is word-level (Python `difflib.SequenceMatcher` ratio) between each `SKILL.md` and every version of the same-named skill in the upstream history. A skill is listed here at 25% or below; `references/` files are not counted.
 
 </details>
 
 <details>
-<summary><b>💂 Hooks</b></summary>
+<summary><b>Hooks</b></summary>
 
 `/setup-hooks` wires them into your `settings.json`. Every hook fails open (an internal error exits 0); all but `local-secrets.mjs`, which only prints, have an off switch.
 
@@ -124,7 +132,7 @@ Secrets in the agent's own commands go through `tools/secrets/with-secret.mjs NA
 </details>
 
 <details>
-<summary><b>📝 Config evals</b></summary>
+<summary><b>Config evals</b></summary>
 
 Each eval in `evals/` is a real failure found by `/retro`: a prompt, a fixture and checks.
 `node tools/evals/run.mjs [name...]` runs each one headless on a fresh copy of its fixture, under a snapshot of the configuration being tested, 3 times; one failed run fails the eval.
@@ -136,7 +144,7 @@ The runner is written for my setup (a dedicated, logged-in config directory prep
 </details>
 
 <details>
-<summary><b>📔 History log and retro</b></summary>
+<summary><b>History log and retro</b></summary>
 
 `node tools/history/extract.mjs` turns transcripts into a compact log in `~/claude-history/` (raise `cleanupPeriodDays` to keep them): prompts, final answers, interrupts, denials, Stop-hook blocks, skill calls. Secrets are masked; personal data is not, so the log stays outside git.
 
@@ -145,7 +153,7 @@ The runner is written for my setup (a dedicated, logged-in config directory prep
 </details>
 
 <details>
-<summary><b>🧪 Tests</b></summary>
+<summary><b>Tests</b></summary>
 
 One per tool folder, plain Node, no dependencies:
 
@@ -162,7 +170,7 @@ node tools/evals/test-transcript.mjs       node tools/evals/test-aggregate.mjs
 </details>
 
 <details>
-<summary><b>🧭 Where does a new thing go</b></summary>
+<summary><b>Where does a new thing go</b></summary>
 
 `CLAUDE.md` + `rules/` = language- and OS-independent invariants · language skills = everything stack-specific · a project's own `CLAUDE.md` = its commands, libraries and glossary.
 
@@ -173,7 +181,7 @@ node tools/evals/test-transcript.mjs       node tools/evals/test-aggregate.mjs
 | **Workflow** | pipeline with evidence + resume | invocation = new run |
 | **Agent** | parallel search / context isolation | model delegates or user |
 
-Don't duplicate built-ins. Complex tasks: orchestrator + workers, or executor + advisor ([`rules/orchestration.md`](rules/orchestration.md)). Models: always the latest one in a role - `fable` to plan, `opus` by default, `sonnet` to execute, `haiku` for bulk.
+Don't duplicate built-ins. If two fit, take the one higher in the table: less power, less upkeep ([`rules/orchestration.md`](rules/orchestration.md)).
 
 </details>
 
@@ -188,7 +196,7 @@ that rise with a stimulus and reset or fade without central coordination (Fig. 1
 
 | Mechanism in living systems | Principle | Counterpart in this harness | Status |
 |---|---|---|---|
-| Reflex arc | Fixed local response to a stimulus, no central decision | Retry-loop observer: a same-signature failure streak, thresholds at 3 and 5, reset on progress. Today it only logs; the response is proposed | Observe-only since 2026-12-01 |
+| Reflex arc | Fixed local response to a stimulus, no central decision | Retry-loop observer: a same-signature failure streak, thresholds at 3 and 5, reset on progress. Today it only logs; the response is proposed | Observe-only since 2026-12-01; first review 2026-12-22: 20 log entries, no real loop while fixing code |
 | Adaptive immune memory | Past exposure is stored and re-checked on the next contact | Config evals seeded from real failures | In use, run by hand |
 | Stigmergy, pheromone decay | Agents coordinate by marking a shared environment; marks fade | Per-file failure history with decay, raising caution where things broke recently | Idea |
 | Colony coordination | No central controller; members react to shared state | Sessions reacting to a shared board instead of reporting up a chain | Decided in my private setup, not piloted |

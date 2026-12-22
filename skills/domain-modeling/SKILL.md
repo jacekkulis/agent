@@ -39,6 +39,11 @@ that probe the edges and force precision about where one concept stops and the n
 agrees. Surface contradictions: "your code cancels whole Orders, but you just said partial
 cancellation is possible — which is right?"
 
+**Start from the client's own tool.** When the work replaces a tool the client already runs (a
+spreadsheet, a CRM), that tool is the ubiquitous language: its sheet names, column headers and state
+values are the terms, verbatim. Look at the artefact itself - its columns and a sample of rows -
+before proposing a data model or a name, and back any new name with the artefact's own word.
+
 **Write it down inline.** When a term is resolved, update `GLOSSARY.md` right there. Do not batch —
 batched terms are lost terms.
 
