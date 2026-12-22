@@ -11,7 +11,7 @@ rules, skills, guards, and a loop that turns repeated mistakes into proposed cha
 
 ![Claude, Claude Code and this repo form one agent; below it, an Obsidian vault and a GitHub repo hold the knowledge that stays](docs/img/how-it-works.svg)
 
-**Contents:** [In plain words](#in-plain-words) · [Where the knowledge lives](#where-the-knowledge-lives) · [Under the hood](#under-the-hood) · [Organization vs nature](#organization-vs-nature)
+**Contents:** [In plain words](#in-plain-words) · [Where the knowledge lives](#where-the-knowledge-lives) · [Under the hood](#under-the-hood) · [FAQ](#faq) · [Organization vs nature](#organization-vs-nature)
 
 **Verify it yourself** (plain Node, no dependencies):
 
@@ -184,6 +184,31 @@ node tools/evals/test-transcript.mjs       node tools/evals/test-aggregate.mjs
 Don't duplicate built-ins. If two fit, take the one higher in the table: less power, less upkeep ([`rules/orchestration.md`](rules/orchestration.md)).
 
 </details>
+
+## FAQ
+
+**Claude Code is already a harness. Why add your own?**
+I don't replace it, I add a layer on top. Claude Code knows how to work with code. It does not know how I work, what
+needs my OK here, or which mistakes it has already made with me. Think of a capable new hire: Claude Code is the person
+with a laptop and access, this repo is the onboarding.
+
+| Claude Code gives | This layer adds |
+|---|---|
+| The loop, the tools, the permission system | What needs my approval, such as a push or a message to other people |
+| A place for rules, skills and hooks | What is in them |
+| Session transcripts | Retro: repeated mistakes become proposed changes, and I decide |
+| Ways to test skills and plugins | Tests made from my own past mistakes, 3 tries each |
+
+**Won't Anthropic build this in?**
+Some of it, and then I delete my version. Unused parts go too: the last clean-up removed 14 skills from this repo and
+cut what my own setup loads in every session from about 14,300 to 9,200 tokens.
+
+**How do you know it works?**
+The evals show that the agent follows the rules they cover. I have not measured how much faster I work than with plain
+Claude Code, so I make no claim about it.
+
+**Do I need one?**
+Not to start with. Write one page of rules, and add the next one when the same mistake comes back a second time.
 
 ## Organization vs nature
 
