@@ -29,8 +29,8 @@
 <text x="687" y="204" font-size="13" font-weight="400" fill="#625a50" text-anchor="middle" >new ones watch first</text>
 <rect x="228" y="286" width="170" height="96" rx="12" fill="#f8f2e6" stroke="#f8f2e6" stroke-width="1.5"/>
 <text x="313" y="319" font-size="17" font-weight="600" fill="#14110e" text-anchor="middle" >Evals</text>
-<text x="313" y="344" font-size="13" font-weight="400" fill="#625a50" text-anchor="middle" >old mistakes as tests:</text>
-<text x="313" y="362" font-size="13" font-weight="400" fill="#625a50" text-anchor="middle" >3 tries, 1 miss fails</text>
+<text x="313" y="344" font-size="13" font-weight="400" fill="#625a50" text-anchor="middle" >real tasks that show</text>
+<text x="313" y="362" font-size="13" font-weight="400" fill="#625a50" text-anchor="middle" >if the rules work</text>
 <rect x="415" y="286" width="170" height="96" rx="12" fill="#f8f2e6" stroke="#f8f2e6" stroke-width="1.5"/>
 <text x="500" y="319" font-size="17" font-weight="600" fill="#14110e" text-anchor="middle" >Retro</text>
 <text x="500" y="344" font-size="13" font-weight="400" fill="#625a50" text-anchor="middle" >mistakes become</text>
