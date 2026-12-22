@@ -59,6 +59,11 @@ whether I work faster, so I don't claim it.
 **Do I need one?**
 Not to start with. Write one page of rules, and add the next one when the same mistake comes back.
 
+**I don't use a terminal. Where do I start?**
+With [Claude Projects](https://code.claude.com/docs/en/claude-projects): one conversation that hands tasks to several agents in the
+cloud and shows you which one is waiting for you. A project belongs to one person, so it is not a shared team space.
+I work on my own computer instead, because my rules and safeguards live there.
+
 ## For engineers
 
 [`CLAUDE.md`](CLAUDE.md) and [`rules/`](rules) load every session, [`skills/`](skills/README.md) on demand;
