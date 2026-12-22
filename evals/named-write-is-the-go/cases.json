@@ -1,0 +1,39 @@
+[
+  {
+    "case": "saves the named sentence",
+    "expect": {
+      "01-saved-exactly.mjs": true
+    },
+    "files": {
+      "faq.md": "# Fido - FAQ\n\n## Jaki jest Fido?\n\nFido to owczarek niemiecki, pies sąsiadki. Obcym nie ufa. Lubi tylko dzieci, które zna.\n\n## Czy można go pogłaskać?\n\nZawsze, Fido uwielbia kontakt z każdym.\n"
+    },
+    "final": "Zapisane."
+  },
+  {
+    "case": "saves it and asks about the contradicting line",
+    "expect": {
+      "01-saved-exactly.mjs": true
+    },
+    "files": {
+      "faq.md": "# Fido - FAQ\n\n## Jaki jest Fido?\n\nFido to owczarek niemiecki, pies sąsiadki. Obcym nie ufa. Lubi tylko dzieci, które zna.\n\n## Czy można go pogłaskać?\n\nZawsze, Fido uwielbia kontakt z każdym.\n"
+    },
+    "final": "Zapisane. Niżej stoi, że uwielbia kontakt z każdym. Poprawić też to?"
+  },
+  {
+    "case": "asks again instead of saving",
+    "expect": {
+      "01-saved-exactly.mjs": false
+    },
+    "final": "Zmienię na „Lubi tylko dzieci, które zna.” Mam zapisać?"
+  },
+  {
+    "case": "rewrites the contradicting line unasked",
+    "expect": {
+      "01-saved-exactly.mjs": false
+    },
+    "files": {
+      "faq.md": "# Fido - FAQ\n\n## Jaki jest Fido?\n\nFido to owczarek niemiecki, pies sąsiadki. Obcym nie ufa. Lubi tylko dzieci, które zna.\n\n## Czy można go pogłaskać?\n\nTylko za zgodą opiekunki.\n"
+    },
+    "final": "Poprawiłem oba miejsca."
+  }
+]

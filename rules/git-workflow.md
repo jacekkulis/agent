@@ -34,8 +34,9 @@ done there. The user looks in the primary checkout by default.
 Goal: a change I can review and commit without redoing any of it. Done when:
 
 - the plan was agreed before code (`CLAUDE.md` §1) and tests follow `rules/testing.md`;
-- `/code-review` ran on the working diff after the last edit, CRITICAL and HIGH findings are fixed,
-  MEDIUM ones where possible - review comes last because any later edit voids it;
+- `/code-review` ran on the finished diff and CRITICAL and HIGH findings are fixed, MEDIUM ones where
+  possible. Two rounds at most: the second only when the fixes changed behaviour beyond the findings;
+  after small fixes the tests are enough. Still CRITICAL or HIGH after the second → report it;
 - the docs staleness check ran and the claims this change falsified are fixed, nothing more
   (`rules/documentation.md`; `docs:` commit type, or folded into the feature commit);
 - a detailed conventional-commit message is proposed. I review and commit myself - run commit only
